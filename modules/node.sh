@@ -13,7 +13,7 @@ check() {
 
 module_install() {
   local v g
-  apt_install curl git ca-certificates
+  apt_install curl git ca-certificates libatomic1
   if [[ ! -s "$NVM_DIR/nvm.sh" ]]; then clone_at https://github.com/nvm-sh/nvm.git "$NVM_COMMIT" "$NVM_DIR"; fi
   if (( DRY_RUN )) && check; then ok "Already installed: Node $NODE_VERSIONS"; return 0; fi
   if (( DRY_RUN )); then info "would install Node $NODE_VERSIONS and: ${NODE_GLOBALS:-no extra tools}"; return 0; fi
@@ -22,6 +22,7 @@ module_install() {
   source "$NVM_DIR/nvm.sh" --no-use
   for v in $NODE_VERSIONS; do
     nvm install "$v" --no-progress || { set -eu; fail "Node $v could not be installed"; }
+    "$(nvm which "$v")" -e 0 || { set -eu; fail "Node $v was installed but does not start"; }
     for g in $NODE_GLOBALS; do
       if [[ -e "$(dirname "$(nvm which "$v")")/$g" ]]; then continue; fi
       npm install -g "$g" || warn "$g could not be installed for Node $v"
