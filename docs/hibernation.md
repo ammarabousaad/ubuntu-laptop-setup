@@ -1,6 +1,6 @@
 # Hibernation
 
-**Experimental.** Test it several times before trusting it with real work.
+Tested once, successfully, on an ASUS TUF Gaming A16 with NVIDIA RTX 5060 graphics and Ubuntu 26.04.1. Results depend on your laptop and graphics driver, so test it several times before trusting it with real work.
 
 You need:
 - a swap **partition** of at least 60% of your memory (swap files are not supported here)

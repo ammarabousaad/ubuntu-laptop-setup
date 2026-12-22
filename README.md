@@ -33,7 +33,7 @@ Use the arrow keys and Space to choose, then Enter. Nothing is installed until y
 | `backup` | Timeshift, Déjà Dup, firewall |
 | `media` | VLC, OBS Studio, GIMP, Flameshot |
 | `no-crash-dump` | Turns off a service that can slow down startup |
-| `hibernate` | Hibernation that protects your Windows drives. **Experimental** |
+| `hibernate` | Hibernation that protects your Windows drives |
 | `face-login` | Log in with an infrared camera, like Windows Hello |
 | `boot-menu` | Clean dark boot menu that lists Windows too |
 
@@ -76,7 +76,7 @@ cp profiles/default.ini  profiles/me.ini
 
 These parts were built on one laptop: an ASUS TUF Gaming A16 (FA608UM) with Ubuntu 26.04.1 and GNOME 50. Automated tests install the terminal and Node parts on a clean Ubuntu 26.04, and check the lists of brands, keys and extensions.
 
-**Not tested yet:** the complete script on a freshly installed laptop, other brands' hardware, and hibernation. Reports are welcome.
+**Not tested yet:** the complete script on a freshly installed laptop, and other brands' hardware. Hibernation has worked on the laptop above, but was only tested once. Reports are welcome.
 
 ## More help
 

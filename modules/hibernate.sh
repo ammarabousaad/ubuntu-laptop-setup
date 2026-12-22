@@ -1,5 +1,5 @@
 # shellcheck shell=bash disable=SC2034
-MOD_DESC="Hibernation, with protection for Windows drives (EXPERIMENTAL)"
+MOD_DESC="Hibernation, with protection for Windows drives"
 MOD_CONFIRM="Hibernation can fail with some graphics drivers, and unsaved work is then lost. It also writes memory, possibly including passwords, to the swap partition."
 CFG=/etc/default/grub.d/91-hibernate.cfg
 
