@@ -1,6 +1,6 @@
 # Laptop brands
 
-The script reads your brand and model, and offers only what fits. It installs a brand tool automatically only when it comes from Ubuntu or was tested by us. Fan and power tools written for one model can cause problems on another, so the rest are links.
+The script reads your brand and model, and offers only what fits. It installs a brand tool automatically only when it comes from Ubuntu, was tested by us, or supports your exact model. Untested ones are marked and always ask first. Fan and power tools written for one model can cause problems on another, so the rest are links.
 
 | Brand | What the script does | Optional extras, at your own risk |
 |---|---|---|
@@ -13,7 +13,8 @@ The script reads your brand and model, and offers only what fits. It installs a 
 | MSI | Ubuntu includes `msi-ec` | [MControlCenter](https://github.com/dmitry-s93/MControlCenter) |
 | Dell / Alienware | Ubuntu's drivers, firmware updates | |
 | HP / Omen | Ubuntu's drivers | [hp-omen-linux-module](https://github.com/pelrun/hp-omen-linux-module) (last updated in 2023) |
-| Acer / Predator / Nitro | Ubuntu's drivers | [Linuwu-Sense](https://github.com/0x7375646F/Linuwu-Sense) |
+| Acer Nitro / Predator | `acer` part for listed models: fans, lights, 80% battery limit. **Untested**, see [acer.md](acer.md) | |
+| Acer (others) | Ubuntu's drivers | |
 | Razer | `razer` part: OpenRazer from Ubuntu. **Untested** | |
 | Framework | Ubuntu's drivers, firmware updates | [framework-system](https://github.com/FrameworkComputer/framework-system) |
 | System76 | Ubuntu's drivers | [system76-power](https://github.com/pop-os/system76-power) |
@@ -23,6 +24,8 @@ The script reads your brand and model, and offers only what fits. It installs a 
 [OpenRGB](https://openrgb.org) can control lights on many other devices.
 
 **Battery limit** appears only if your laptop offers it to Linux. If not, look for it in the BIOS.
+
+**Fingerprint sensor?** See [fingerprint.md](fingerprint.md).
 
 **NVIDIA graphics:** the script tells you if the driver is missing. Install it with `sudo ubuntu-drivers install`.
 

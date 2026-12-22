@@ -28,6 +28,7 @@ Use the arrow keys and Space to choose, then Enter. Nothing is installed until y
 | `apps` | Ghostty, Gradia, 1Password, Chrome, VS Code, Claude, Docker, Slack, Telegram, NordVPN |
 | `node` | Node.js through nvm, with pnpm and Bun |
 | `asus` | Keyboard lights, fans and battery limit for ASUS TUF and ROG |
+| `acer` | Fans, power modes, lights and 80% battery limit for listed Acer Nitro and Predator models (untested) |
 | `legion`, `razer` | Drivers from Ubuntu for these brands (untested) |
 | `laptop` | Any brand: firmware updates, battery limit, advice for your model |
 | `backup` | Timeshift, Déjà Dup, firewall |
@@ -35,13 +36,14 @@ Use the arrow keys and Space to choose, then Enter. Nothing is installed until y
 | `no-crash-dump` | Turns off a service that can slow down startup |
 | `hibernate` | Hibernation that protects your Windows drives |
 | `face-login` | Log in with an infrared camera, like Windows Hello |
+| `fingerprint` | Log in with your fingerprint, if Ubuntu supports the sensor |
 | `boot-menu` | Clean dark boot menu that lists Windows too |
 
 `./setup.sh --list` shows which parts fit your computer. Details: [docs/modules.md](docs/modules.md).
 
 ## Which laptops work?
 
-The general parts work on any brand. ASUS TUF/ROG has full support. Other brands mostly rely on drivers Ubuntu already includes: see [docs/hardware.md](docs/hardware.md).
+The general parts work on any brand. ASUS TUF/ROG has full support. Acer Nitro/Predator has [its own guide](docs/acer.md). Other brands mostly rely on drivers Ubuntu already includes: see [docs/hardware.md](docs/hardware.md).
 
 ## Useful commands
 
@@ -67,19 +69,19 @@ cp profiles/default.ini  profiles/me.ini
 ## Is it safe?
 
 - It runs as your normal user and asks for your password only when needed.
-- App sources are added only if their signing key matches the fingerprint written in the script. Terminal plugins, nvm and asusctl are fixed to exact versions, and fonts are verified.
+- App sources are added only if their signing key matches the fingerprint written in the script. Terminal plugins, nvm, asusctl and the Acer driver are fixed to exact versions, and fonts are verified.
 - Three things follow their publisher's latest version: GNOME extensions, Snap apps, and the Claude Code installer.
 - Face login and hibernation always ask first, even with `--yes`.
 - Read [docs/face-login.md](docs/face-login.md) and [docs/hibernation.md](docs/hibernation.md) before using those.
 
 ## What has been tested
 
-These parts were built on one laptop: an ASUS TUF Gaming A16 (FA608UM) with Ubuntu 26.04.1 and GNOME 50. Automated tests install the terminal and Node parts on a clean Ubuntu 26.04, and check the lists of brands, keys and extensions.
+These parts were built on one laptop: an ASUS TUF Gaming A16 (FA608UM) with Ubuntu 26.04.1 and GNOME 50. Automated tests install the terminal and Node parts on a clean Ubuntu 26.04, check that the Acer driver builds, and check the lists of brands, keys and extensions.
 
-**Not tested yet:** the complete script on a freshly installed laptop, and other brands' hardware. Hibernation has worked on the laptop above, but was only tested once. Reports are welcome.
+**Not tested yet:** the complete script on a freshly installed laptop, other brands' hardware, and fingerprint login. Hibernation has worked on the laptop above, but was only tested once. Reports are welcome.
 
 ## More help
 
-[Parts](docs/modules.md) · [Laptop brands](docs/hardware.md) · [Face login](docs/face-login.md) · [Hibernation](docs/hibernation.md) · [Troubleshooting](docs/troubleshooting.md) · [Add a part](docs/adding-a-module.md)
+[Parts](docs/modules.md) · [Laptop brands](docs/hardware.md) · [Acer](docs/acer.md) · [Face login](docs/face-login.md) · [Fingerprint](docs/fingerprint.md) · [Hibernation](docs/hibernation.md) · [Troubleshooting](docs/troubleshooting.md) · [Add a part](docs/adding-a-module.md)
 
 MIT license. Other projects used here are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

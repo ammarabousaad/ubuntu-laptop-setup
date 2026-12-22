@@ -21,7 +21,8 @@ detect_brand() { # prints one short brand id
     micro-star*|msi*)     echo msi ;;
     dell*|alienware*)     echo dell ;;
     hp*|hewlett*)         echo hp ;;
-    acer*)                echo acer ;;
+    acer*)
+      if [[ "$f" =~ (Nitro|Predator) ]]; then echo acer-gaming; else echo acer; fi ;;
     razer*)               echo razer ;;
     framework*)           echo framework ;;
     system76*)            echo system76 ;;

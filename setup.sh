@@ -10,7 +10,7 @@ source "$ROOT/lib/detect.sh"
 # shellcheck source=lib/ui.sh
 source "$ROOT/lib/ui.sh"
 
-ORDER="shell gnome apps node asus legion razer laptop backup media no-crash-dump hibernate face-login boot-menu"
+ORDER="shell gnome apps node asus acer legion razer laptop backup media no-crash-dump hibernate face-login fingerprint boot-menu"
 PROFILE="" ONLY="" SKIP="" ACTION=install ASSUME_YES=0 UNDO_PART=""
 
 usage() {
@@ -28,6 +28,7 @@ Without options, menus let you choose everything.
   --check          show what is already installed
   --undo PART      reverse one part
   --enable-face    switch on face login after 'sudo howdy test' works
+  --enable-fingerprint   also use a saved fingerprint for sudo
   --help           show this help
 HELP
 }
@@ -45,6 +46,7 @@ while (( $# )); do
     --list)    ACTION=list ;;
     --check)   ACTION=check ;;
     --enable-face) ACTION=enable-face ;;
+    --enable-fingerprint) ACTION=enable-fingerprint ;;
     --help|-h) usage; exit 0 ;;
     *) usage >&2; die "Unknown option: $1" ;;
   esac
@@ -107,6 +109,9 @@ case "$ACTION" in
     exit 0 ;;
   enable-face)
     in_module face-login enable_face
+    exit 0 ;;
+  enable-fingerprint)
+    in_module fingerprint enable_fingerprint
     exit 0 ;;
 esac
 

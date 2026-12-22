@@ -34,3 +34,22 @@ jobs:
           getent passwd tester | grep -q /zsh
       - name: Check the result in a clean home folder
         run: sudo -iu tester bash -c 'cd repo && tests/smoke.sh'
+  acer-driver:
+    name: Acer driver builds on Ubuntu 26.04
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq git ca-certificates build-essential sudo linux-headers-generic
+      - uses: actions/checkout@v4
+      - name: Build, without loading it
+        run: |
+          commit=$(sed -n 's/^COMMIT=\([0-9a-f]*\).*/\1/p' modules/acer.sh)
+          git init -q /tmp/acer && cd /tmp/acer
+          git fetch -q --depth 1 https://github.com/0x7375646F/Linuwu-Sense.git "$commit" && git checkout -q FETCH_HEAD
+          make KVER="$(ls /lib/modules | sort -V | tail -1)" all
+          test -f src/linuwu_sense.ko
+      - name: Every listed model is in the driver
+        run: |
+          . /dev/stdin <<< "$(sed -n '/^MODELS="/,/"$/p' modules/acer.sh)"
+          for m in $MODELS; do grep -qE "DMI_PRODUCT_NAME, *\"[A-Za-z]+ $m\"" /tmp/acer/src/linuwu_sense.c || { echo "missing: $m"; exit 1; }; done
+        shell: bash

@@ -10,7 +10,7 @@ check() {
 
 module_install() {
   apt_install fwupd
-  if [[ -n "$BATTERY_LIMIT" && "$BRAND" != asus-gaming ]]; then battery_limit; fi
+  if [[ -n "$BATTERY_LIMIT" && "$BRAND" != asus-gaming && ! -d /sys/module/linuwu_sense ]]; then battery_limit; fi
   if nvidia_present && ! have nvidia-smi; then
     manual "NVIDIA graphics found without its driver. Install it with: sudo ubuntu-drivers install"
   fi
@@ -43,6 +43,9 @@ brand_advice() {
   case "$BRAND" in
     asus-gaming) info "ASUS TUF/ROG: choose the 'asus' part for lights and fans." ;;
     legion)      info "Lenovo Legion: the 'legion' part offers fan control. $doc" ;;
+    acer-gaming)
+      if in_module acer supported; then info "Acer Nitro/Predator: the 'acer' part adds fans, lights and an 80% battery limit. See docs/acer.md."
+      else info "Your Nitro/Predator model is not in the driver we use, so only Ubuntu's own driver is used. $doc"; fi ;;
     msi)         info "MSI: Ubuntu includes the msi-ec driver. MControlCenter adds an app for it. $doc" ;;
     acer|hp)     info "Basic keys and power modes work out of the box. Extra gaming controls need unofficial drivers. $doc" ;;
     framework|system76|tuxedo) info "Your laptop maker offers its own Linux tools. $doc" ;;
