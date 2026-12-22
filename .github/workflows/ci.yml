@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tests/privacy.sh
+      - run: tests/lint.sh
+      - run: tests/detect.sh
+      - run: tests/sources.py
+  install:
+    name: Real install of terminal and Node parts
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - name: Create a normal user
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq sudo git curl ca-certificates python3 bsdutils
+          useradd -m -s /bin/bash tester
+          echo 'tester ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/tester
+      - uses: actions/checkout@v4
+      - name: Install, then run it again
+        run: |
+          cp -R . /home/tester/repo && chown -R tester: /home/tester/repo
+          sudo -iu tester bash -c 'cd repo && ./setup.sh --only shell,node --yes && ./setup.sh --only shell,node --yes'
+          getent passwd tester | grep -q /zsh
+      - name: Check the result in a clean home folder
+        run: sudo -iu tester bash -c 'cd repo && tests/smoke.sh'

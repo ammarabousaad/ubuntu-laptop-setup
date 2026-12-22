@@ -1,0 +1,6 @@
+#!/bin/bash
+# Hibernating with Windows drives mounted can corrupt them. If one is busy, hibernation is cancelled.
+findmnt -rn -t ntfs,ntfs3,fuseblk -o TARGET | while IFS= read -r m; do
+  m=$(printf '%b' "$m")
+  umount "$m" || { echo "Windows drive in use: $m. Hibernation cancelled." >&2; exit 1; }
+done

@@ -1,0 +1,11 @@
+[Unit]
+Description=Unmount Windows drives before hibernation
+DefaultDependencies=no
+Before=systemd-hibernate.service systemd-hybrid-sleep.service systemd-suspend-then-hibernate.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/unmount-windows
+
+[Install]
+RequiredBy=systemd-hibernate.service systemd-hybrid-sleep.service systemd-suspend-then-hibernate.service
