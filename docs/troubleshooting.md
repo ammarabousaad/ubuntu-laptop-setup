@@ -6,6 +6,8 @@
 
 **A part failed.** The others still ran. Read the message, fix it, and run the same command again. For ASUS, see `~/.local/state/ubuntu-laptop-setup/asusctl-build.log`.
 
+**ASUS keyboard light went dark.** Run `./setup.sh --only asus` again. See [hardware.md](hardware.md).
+
 **"Signing key changed".** The company replaced its key, or something is wrong with the download. Don't work around it. Check the company's website and open an issue.
 
 **The desktop looks wrong.** Run `./setup.sh --undo gnome`. This restores all desktop settings from before the first run, including ones you changed later.

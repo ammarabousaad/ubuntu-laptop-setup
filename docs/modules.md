@@ -26,7 +26,7 @@ Sign in to each app yourself. Docker needs `sudo`; adding yourself to the `docke
 The newest installed version is the default. Use another with `nvm use 24`.
 
 ## asus
-Builds [asusctl](https://github.com/OpenGamingCollective/asusctl) from source, which takes several minutes. Open **ROG Control Center** for lights and fans. Ubuntu's own menu stays in charge of power modes.
+Builds [asusctl](https://github.com/OpenGamingCollective/asusctl) from source, which takes several minutes. Open **ROG Control Center** for lights and fans. Ubuntu's own menu stays in charge of power modes. On models that need it, the keyboard light is also woken after sleep.
 
 ## laptop
 Set `BATTERY_LIMIT="80"` in your profile to stop charging at 80%. Some models accept only certain values.

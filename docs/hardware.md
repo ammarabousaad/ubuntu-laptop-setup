@@ -29,6 +29,12 @@ The script reads your brand and model, and offers only what fits. It installs a 
 
 **NVIDIA graphics:** the script tells you if the driver is missing. Install it with `sudo ubuntu-drivers install`.
 
-**ASUS keyboard stays dark after a full shutdown?** Some A16 owners report this. Starting Windows once and restarting into Ubuntu has helped them.
+**ASUS keyboard light stays dark after sleep or a full shutdown?** On some models the light controller waits for a command that Linux does not send. The `asus` part finds this controller and sends the command at every start and after sleep:
+
+```bash
+./setup.sh --only asus
+```
+
+It works on our FA608UM. The cause and the command were found by other A16 owners in [this report](https://github.com/OpenGamingCollective/asusctl/issues/470).
 
 Did it work on your laptop, or not? Please open an issue with the output of `./setup.sh --list`.

@@ -1,0 +1,59 @@
+#!/usr/bin/python3 -I
+"""Wake the keyboard light on ASUS laptops with an ITE light controller (0B05:19B6 on I2C).
+
+After sleep or a full shutdown the controller waits for the computer to drive every light,
+and stays dark. Setting "autonomous mode" lets it show its own effects again.
+See https://github.com/OpenGamingCollective/asusctl/issues/470
+"""
+import fcntl
+import glob
+import os
+import sys
+import time
+
+DEVICE = "HID_ID=0018:00000B05:000019B6"
+REPORTS = (0x46, 0x36)  # LampArray control: standard and ASUS copies
+
+
+def find():
+    for d in glob.glob("/sys/class/hidraw/hidraw*"):
+        try:
+            with open(d + "/device/uevent", encoding="ascii") as f:
+                if DEVICE not in f.read():
+                    continue
+            with open(d + "/device/report_descriptor", "rb") as f:
+                desc = f.read()
+        except OSError:
+            continue
+        # Only touch a controller that really offers these controls.
+        ids = [r for r in REPORTS if bytes([0x85, r]) in desc]
+        if bytes([0x05, 0x59]) in desc and REPORTS[0] in ids:
+            return "/dev/" + os.path.basename(d), ids
+    return None, []
+
+
+def wake(node, ids):
+    fd = os.open(node, os.O_RDWR)
+    try:
+        for r in ids:
+            data = bytearray([r, 1])
+            # HIDIOCSFEATURE(len)
+            fcntl.ioctl(fd, (3 << 30) | (len(data) << 16) | (ord("H") << 8) | 0x06, data)
+    finally:
+        os.close(fd)
+
+
+if "--find" in sys.argv:
+    sys.exit(0 if find()[0] else 1)
+error = "controller not found"
+for _ in range(6):  # right after waking, the controller can need a moment
+    node, ids = find()
+    if node:
+        try:
+            wake(node, ids)
+            print("Keyboard light controller is awake")
+            sys.exit(0)
+        except OSError as e:
+            error = str(e)
+    time.sleep(0.5)
+sys.exit(f"Keyboard light: {error}")
